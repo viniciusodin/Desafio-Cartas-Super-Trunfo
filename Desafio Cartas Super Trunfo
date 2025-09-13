@@ -1,1 +1,65 @@
+# =========================================
+# Desafio Cartas Super Trunfo
+# Autor: Vinicius Vasconcelos Pereira
+# =========================================
+
+def cadastrar_carta():
+    """Função para cadastrar uma carta de cidade"""
+    estado = input("Digite o Estado: ")
+    codigo = input("Digite o código da carta: ")
+    cidade = input("Digite o nome da cidade: ")
+    populacao = int(input("Digite a população: "))
+    area = float(input("Digite a área (km²): "))
+    pib = float(input("Digite o PIB (em milhões): "))
+    pontos_turisticos = int(input("Digite o número de pontos turísticos: "))
+
+    carta = {
+        "Estado": estado,
+        "Código": codigo,
+        "Cidade": cidade,
+        "População": populacao,
+        "Área": area,
+        "PIB": pib,
+        "Pontos Turísticos": pontos_turisticos
+    }
+    return carta
+
+
+def exibir_carta(carta):
+    """Exibe os dados de uma carta"""
+    print("\n--- Carta ---")
+    for chave, valor in carta.items():
+        print(f"{chave}: {valor}")
+
+
+def comparar_cartas(carta1, carta2, atributo):
+    """Compara duas cartas com base em um atributo"""
+    if carta1[atributo] > carta2[atributo]:
+        print(f"\n{carta1['Cidade']} venceu com {atributo} = {carta1[atributo]}")
+    elif carta1[atributo] < carta2[atributo]:
+        print(f"\n{carta2['Cidade']} venceu com {atributo} = {carta2[atributo]}")
+    else:
+        print(f"\nEmpate! Ambas têm {atributo} = {carta1[atributo]}")
+
+
+# =========================================
+# Programa Principal
+# =========================================
+print("===== SUPER TRUNFO - CIDADES =====")
+
+print("\nCadastro da primeira carta:")
+carta1 = cadastrar_carta()
+
+print("\nCadastro da segunda carta:")
+carta2 = cadastrar_carta()
+
+print("\nCartas cadastradas com sucesso!")
+exibir_carta(carta1)
+exibir_carta(carta2)
+
+# Escolher atributo para comparação
+print("\nAtributos disponíveis: População, Área, PIB, Pontos Turísticos")
+atributo = input("Digite o atributo para comparar: ")
+
+comparar_cartas(carta1, carta2, atributo)
 
